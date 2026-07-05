@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اكتشف موهبتك — من أنا في عيون الله؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1E2761;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --gold: #B5780B;
+    --gold-light: #FAEEDA;
+    --builder: #B5780B;
+    --connector: #993556;
+    --creator: #534AB7;
+    --thinker: #185FA5;
+    --builder-bg: #FAEEDA;
+    --connector-bg: #FBEAF0;
+    --creator-bg: #EEEDFE;
+    --thinker-bg: #E6F1FB;
+    --bg: #F5F7F5;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 3rem;
+  }
+
+  .header {
+    width: 100%;
+    background: var(--navy);
+    padding: 1.5rem 1.25rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(15,110,86,0.3);
+  }
+  .header-cross { font-size: 28px; margin-bottom: 10px; opacity: 0.9; }
+  .header h1 { font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1.3; }
+  .header p { font-size: 0.875rem; color: rgba(255,255,255,0.65); margin-top: 6px; }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.25rem 1rem 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+
+  .progress-wrap { margin-bottom: 1.25rem; }
+  .progress-top { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 3px; transition: width 0.4s ease; }
+
+  .q-text { font-size: 1.05rem; font-weight: 700; line-height: 1.6; color: var(--navy); margin-bottom: 1.25rem; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--white); cursor: pointer;
+    font-size: 0.95rem; color: var(--text);
+    text-align: right; width: 100%;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:active { transform: scale(0.98); }
+  .opt.selected { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+  .opt-sym { font-size: 1.1rem; min-width: 24px; text-align: center; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 10px; }
+  .btn {
+    padding: 11px 22px; border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--white); color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn:disabled { opacity: 0.3; cursor: default; }
+  .btn-primary {
+    background: var(--teal); color: #fff;
+    border-color: var(--teal); flex: 1;
+    font-size: 1rem; font-weight: 700;
+  }
+  .btn-primary:disabled { background: var(--border); border-color: var(--border); color: var(--muted); }
+
+  .result-card { display: flex; flex-direction: column; align-items: center; }
+  .result-sym { font-size: 3.5rem; margin-bottom: 8px; }
+  .result-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; }
+  .result-desc {
+    font-size: 0.95rem; line-height: 1.8; color: #374151;
+    background: var(--bg); border-radius: 12px;
+    padding: 1rem; margin-bottom: 1rem; text-align: center;
+  }
+  .result-verse {
+    font-size: 0.875rem; font-style: italic; line-height: 1.7;
+    border-right: 3px solid; padding-right: 12px;
+    margin-bottom: 1.25rem; text-align: right; width: 100%;
+  }
+
+  .strengths-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; font-weight: 500; text-align: right; width: 100%; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; justify-content: flex-end; }
+  .tag { font-size: 0.8rem; padding: 5px 12px; border-radius: 20px; border: 1px solid; }
+
+  .scores { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; width: 100%; margin-top: 1.25rem; }
+  .score-cell { background: var(--bg); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .sc-sym { font-size: 1.1rem; }
+  .sc-bar-wrap { height: 4px; background: var(--border); border-radius: 2px; margin: 6px 0; overflow: hidden; }
+  .sc-bar { height: 100%; border-radius: 2px; transition: width 0.6s ease 0.3s; }
+  .sc-val { font-size: 0.75rem; color: var(--muted); }
+
+  .retry-btn {
+    width: 100%; margin-top: 1rem; padding: 12px;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--white); color: var(--muted);
+    font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .verse-footer {
+    font-size: 0.8rem; color: var(--muted); text-align: center;
+    margin-top: 2rem; padding: 0 1.5rem;
+    font-style: italic; line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-cross">✝</div>
+  <h1>اكتشف موهبتك</h1>
+  <p>من أنا في عيون الله؟</p>
+</div>
+
+<div class="card" id="quiz-card">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span id="q-label">سؤال ١ من ٥</span>
+      <span id="q-pct">٢٠٪</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog" style="width:20%"></div></div>
+  </div>
+
+  <div class="q-text" id="q-text"></div>
+  <div class="options" id="opts"></div>
+
+  <div class="nav">
+    <button class="btn" id="btn-prev" onclick="prev()">السابق</button>
+    <button class="btn btn-primary" id="btn-next" onclick="next()" disabled>التالي</button>
+  </div>
+</div>
+
+<div class="card" id="result-card" style="display:none">
+  <div class="result-card" id="result-inner"></div>
+  <button class="retry-btn" onclick="retry()">أعد الاختبار من البداية</button>
+</div>
+
+<p class="verse-footer">"أحمدك من أجل أني قد امتزت عجباً. عجيبة هي أعمالك." — مزمور ١٣٩: ١٤</p>
+
+<script>
+const Qs = [
+  { q:"لو معاك وقت فاضي في الويك إند، تحب تعمل إيه؟", opts:[
+    {sym:"♦", t:"تصلح أو ترتب حاجة في البيت", type:"B"},
+    {sym:"♥", t:"تقعد مع صحابك أو عيلتك", type:"C"},
+    {sym:"♣", t:"ترسم أو تكتب أو تصور", type:"R"},
+    {sym:"♠", t:"تقرا كتاب أو تتفرج على حاجة تعليمية", type:"T"},
+  ]},
+  { q:"لو حصل مشكلة في فريق الخدمة، إيه أول حاجة تعملها؟", opts:[
+    {sym:"♦", t:"تحاول تحل المشكلة عملياً وبسرعة", type:"B"},
+    {sym:"♥", t:"تتأكد إن مفيش حد زعلان أو متضايق", type:"C"},
+    {sym:"♣", t:"تفكر في حل مختلف عن اللي اتعمل قبل كده", type:"R"},
+    {sym:"♠", t:"تحلل ليه المشكلة حصلت من الأساس", type:"T"},
+  ]},
+  { q:"الناس بتوصفك بإيه غالباً؟", opts:[
+    {sym:"♦", t:"موثوق وعملي", type:"B"},
+    {sym:"♥", t:"دافي ومهتم بالناس", type:"C"},
+    {sym:"♣", t:"مختلف وعنده أفكار جديدة", type:"R"},
+    {sym:"♠", t:"هادي وبيفكر كويس قبل ما يتكلم", type:"T"},
+  ]},
+  { q:"أكتر حاجة بتضايقك؟", opts:[
+    {sym:"♦", t:"الفوضى وعدم الترتيب", type:"B"},
+    {sym:"♥", t:"إن حد يتجاهل حد تاني", type:"C"},
+    {sym:"♣", t:"الروتين والملل", type:"R"},
+    {sym:"♠", t:"القرارات السريعة من غير تفكير", type:"T"},
+  ]},
+  { q:"لو هتختار خدمة في الكنيسة، تختار إيه؟", opts:[
+    {sym:"♦", t:"التنظيم أو الديكور أو الترتيبات", type:"B"},
+    {sym:"♥", t:"زيارة المرضى أو خدمة الأطفال", type:"C"},
+    {sym:"♣", t:"المسرح أو الترانيم أو التصميم", type:"R"},
+    {sym:"♠", t:"تحضير الدروس أو قراءة الكتاب المقدس", type:"T"},
+  ]},
+];
+
+const profiles = {
+  B:{ sym:"♦", name:"الماهر", color:"#B5780B", bg:"#FAEEDA",
+      desc:"موهبتك عملية وتنظيمية. ربنا وهبك قدرة رائعة على ترتيب الأمور وإنجازها. الناس بتعتمد عليك لأنك موثوق وصاحب كلمة.",
+      verse:'"مواهب مختلفة، ولكن الروح واحد." — ١كورنثوس ١٢: ٤',
+      strengths:["الموثوقية","التنظيم","إنجاز المهام","العملية","الدقة"] },
+  C:{ sym:"♥", name:"المُحب", color:"#993556", bg:"#FBEAF0",
+      desc:"موهبتك في العلاقات والاهتمام بالناس. ربنا حاطط في قلبك حنان وتعاطف يعكس محبة المسيح. أنت بتشوف المؤلَم اللي ممكن حد تاني يتعداه.",
+      verse:'"أحبوا بعضكم بعضاً كما أحببتكم." — يوحنا ١٣: ٣٤',
+      strengths:["التعاطف","الاستماع","الاهتمام","بناء العلاقات","الخدمة"] },
+  R:{ sym:"♣", name:"المُبدع", color:"#534AB7", bg:"#EEEDFE",
+      desc:"موهبتك الإبداع والتعبير. ربنا وهبك نظرة مختلفة للعالم وقدرة على التعبير عنها بطرق تلامس القلوب. إبداعك وسيلة لمجد الله.",
+      verse:'"خلق الله الإنسان على صورته." — تكوين ١: ٢٧',
+      strengths:["الإبداع","التعبير","الابتكار","الرؤية الفنية","التجديد"] },
+  T:{ sym:"♠", name:"المُفكر", color:"#185FA5", bg:"#E6F1FB",
+      desc:"موهبتك التحليل والفهم العميق. ربنا وهبك عقلاً يبحث ويسأل ويفهم الأشياء من جذورها. أسئلتك مش ضعف — هي قوة تقودك وغيرك لحقائق أعمق.",
+      verse:'"احبب الرب إلهك... بكل ذهنك." — متى ٢٢: ٣٧',
+      strengths:["التحليل","التفكير العميق","البحث","الحكمة","الدقة"] },
+};
+
+const arabicNums = ["","١","٢","٣","٤","٥"];
+const arabicPct = ["","٢٠٪","٤٠٪","٦٠٪","٨٠٪","١٠٠٪"];
+
+let cur = 0, answers = Array(5).fill(null);
+
+function render() {
+  const q = Qs[cur];
+  document.getElementById('q-label').textContent = 'سؤال ' + arabicNums[cur+1] + ' من ٥';
+  document.getElementById('q-pct').textContent = arabicPct[cur+1];
+  document.getElementById('prog').style.width = ((cur+1)/5*100)+'%';
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('btn-prev').disabled = cur === 0;
+  const nxt = document.getElementById('btn-next');
+  nxt.disabled = answers[cur] === null;
+  nxt.textContent = cur === 4 ? 'شوف نتيجتي ←' : 'التالي ←';
+
+  const el = document.getElementById('opts');
+  el.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[cur]===i?' selected':'');
+    b.innerHTML = '<span class="opt-sym">'+o.sym+'</span><span>'+o.t+'</span>';
+    b.onclick = () => { answers[cur]=i; render(); };
+    el.appendChild(b);
+  });
+}
+
+function next() {
+  if (cur < 4) { cur++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else showResult();
+}
+function prev() { if (cur>0) { cur--; render(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+function showResult() {
+  const counts = {B:0,C:0,R:0,T:0};
+  answers.forEach((a,i) => { if (a!==null) counts[Qs[i].opts[a].type]++; });
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const p = profiles[top];
+
+  document.getElementById('quiz-card').style.display = 'none';
+  const rc = document.getElementById('result-card');
+  rc.style.display = 'block';
+
+  const tagsHTML = p.strengths.map(s =>
+    `<span class="tag" style="color:${p.color};border-color:${p.color};background:${p.bg}">${s}</span>`
+  ).join('');
+
+  const scoresHTML = Object.entries(counts).map(([t,v]) => {
+    const pr = profiles[t];
+    return `<div class="score-cell">
+      <div class="sc-sym">${pr.sym}</div>
+      <div class="sc-bar-wrap"><div class="sc-bar" style="width:${Math.round(v/5*100)}%;background:${pr.color}"></div></div>
+      <div class="sc-val">${v}/5</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('result-inner').innerHTML = `
+    <div class="result-sym">${p.sym}</div>
+    <div class="result-name" style="color:${p.color}">${p.name}</div>
+    <div class="result-desc">${p.desc}</div>
+    <div class="result-verse" style="color:${p.color};border-color:${p.color}">${p.verse}</div>
+    <div class="strengths-title">نقاط قوتك</div>
+    <div class="tags">${tagsHTML}</div>
+    <div class="scores">${scoresHTML}</div>
+  `;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retry() {
+  cur=0; answers=Array(5).fill(null);
+  document.getElementById('result-card').style.display='none';
+  document.getElementById('quiz-card').style.display='block';
+  render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+</script>
+</body>
+</html>
